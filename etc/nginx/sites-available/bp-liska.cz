@@ -1,0 +1,25 @@
+server {
+   listen 80;
+   server_name bp-liska.cz www.bp-liska.cz;
+   access_log /var/log/nginx/bp-liska.cz/access.log;
+   error_log /var/log/nginx/bp-liska.cz/error.log;
+   root /var/www/bp-liska.cz;
+   index index.html index.htm;
+   location / {
+      try_files $uri $uri/ =404;
+   }
+}
+
+server {
+   listen 443 ssl;
+   ssl_certificate /etc/nginx/cert/cert.crt;
+   ssl_certificate_key /etc/nginx/cert/cert.key;
+   server_name bp-liska.cz www.bp-liska.cz;
+   access_log /var/log/nginx/bp-liska.cz/access.log;
+   error_log /var/log/nginx/bp-liska.cz/error.log;
+   root /var/www/bp-liska.cz;
+   index index.html index.htm;
+   location / {
+      try_files $uri $uri/ =404;
+   }
+}

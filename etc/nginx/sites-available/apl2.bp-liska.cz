@@ -1,0 +1,11 @@
+server {
+listen 3002;
+server_name apl2.bp-liska.cz www.apl2.bp-liska.cz;
+access_log /var/log/nginx/apl2.bp-liska.cz/access.log;
+error_log /var/log/nginx/apl2.bp-liska.cz/error.log;
+root /var/www/apl2.bp-liska.cz;
+index index.html index.htm;
+location / {
+try_files $uri $uri/ =404;
+}
+}
